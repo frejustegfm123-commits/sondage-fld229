@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sondage Formation – Free-lance Digitale +229</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1B8FE7;
+    --dark: #1a1a2e;
+    --darker: #0f0f1a;
+    --accent: #00d4ff;
+    --white: #f5f8ff;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(27,143,231,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--darker);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(27,143,231,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .container {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(27,143,231,0.1);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px 22px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(10px);
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .logo-text {
+    text-align: left;
+  }
+
+  .logo-text .name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--white);
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-text .sub {
+    font-size: 11px;
+    color: var(--blue);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 6vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: rgba(245,248,255,0.55);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* Info banner */
+  .info-banner {
+    background: rgba(27,143,231,0.08);
+    border: 1px solid rgba(27,143,231,0.25);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .info-banner .icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .info-banner p { font-size: 13px; color: rgba(245,248,255,0.7); line-height: 1.5; }
+  .info-banner strong { color: var(--accent); }
+
+  /* Form */
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px;
+    backdrop-filter: blur(12px);
+    animation: fadeUp 0.8s 0.3s ease both;
+    margin-bottom: 20px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Name input */
+  .input-group {
+    margin-bottom: 24px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 13px;
+    color: rgba(245,248,255,0.6);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .input-group input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(27,143,231,0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .input-group input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(27,143,231,0.15);
+  }
+
+  .input-group input::placeholder { color: rgba(245,248,255,0.25); }
+
+  /* Matières checkboxes */
+  .matieres-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .matiere-item {
+    position: relative;
+  }
+
+  .matiere-item input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0; height: 0;
+  }
+
+  .matiere-item label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 14px;
+    color: rgba(245,248,255,0.75);
+  }
+
+  .matiere-item label:hover {
+    background: rgba(27,143,231,0.08);
+    border-color: rgba(27,143,231,0.4);
+    color: var(--white);
+  }
+
+  .matiere-item input:checked + label {
+    background: rgba(27,143,231,0.15);
+    border-color: var(--blue);
+    color: var(--white);
+    box-shadow: 0 0 0 1px rgba(27,143,231,0.3);
+  }
+
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+    font-size: 12px;
+  }
+
+  .matiere-item input:checked + label .check-box {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .matiere-item input:checked + label .check-box::after {
+    content: '✓';
+    color: white;
+    font-weight: 700;
+  }
+
+  .matiere-emoji { font-size: 18px; }
+  .matiere-name { font-weight: 500; flex: 1; }
+
+  /* Submit btn */
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--blue), #0066cc);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .submit-btn:hover::before { left: 100%; }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(27,143,231,0.4);
+  }
+
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* Success */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 30px 20px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .success-msg .big-icon { font-size: 56px; margin-bottom: 16px; }
+  .success-msg h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .success-msg p { color: rgba(245,248,255,0.6); font-size: 14px; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    color: rgba(245,248,255,0.25);
+    font-size: 12px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .footer span { color: var(--blue); }
+
+  /* Error */
+  .error-msg {
+    display: none;
+    background: rgba(255,80,80,0.1);
+    border: 1px solid rgba(255,80,80,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #ff9090;
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-wrap">
+      <!-- Logo SVG inline (cible bleue) -->
+      <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="45" stroke="#1B8FE7" stroke-width="6"/>
+        <circle cx="50" cy="50" r="30" stroke="#1B8FE7" stroke-width="5"/>
+        <circle cx="50" cy="50" r="15" fill="#1B8FE7"/>
+        <path d="M50 18 L56 30 L70 18 L60 35" fill="#1B8FE7"/>
+        <path d="M68 32 L50 50" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="5" fill="white"/>
+      </svg>
+      <div class="logo-text">
+        <div class="name">FREE-LANCE<br>DIGITALE • 229</div>
+        <div class="sub">Votre espace 100% digital</div>
+      </div>
+    </div>
+
+    <div class="badge">🎓 Formations gratuites</div>
+    <h1>Quel domaine veux-tu apprendre ?</h1>
+    <p class="subtitle">Les formations démarrent le <strong style="color:var(--accent)">lundi 13 avril</strong>. Dis-nous ce qui t'intéresse !</p>
+  </div>
+
+  <!-- Info banner -->
+  <div class="info-banner">
+    <div class="icon">💡</div>
+    <p>Les formations sont <strong>100% gratuites</strong>. Une attestation officielle est disponible à la fin pour <strong>2 500 FCFA</strong> — sur demande uniquement, aucune obligation.</p>
+  </div>
+
+  <!-- Form -->
+  <div class="form-card" id="formCard">
+
+    <div class="section-label">Tes infos</div>
+
+    <div class="input-group">
+      <label for="prenom">Ton prénom / pseudonyme *</label>
+      <input type="text" id="prenom" placeholder="Ex: Fréjuste, Marie, DevBenin..." />
+    </div>
+
+    <div class="section-label">Choisis tes domaines</div>
+
+    <div class="matieres-grid">
+
+      <div class="matiere-item">
+        <input type="checkbox" id="m1" value="HTML/CSS (création de pages web)">
+        <label for="m1">
+          <div class="check-box"></div>
+          <span class="matiere-emoji">🌐</span>
+          <span class="matiere-name">HTML / CSS — Création de pages web</span>
+        </label>
+      </div>
+
+      <div class="matiere-item">
+        <input type="checkbox" id="m2" value="JavaScript (programmation web)">
+        <label for="m2">
+          <div class="check-box"></div>
+          <span class="matiere-emoji">⚡</span>
+          <span class="matiere-name">JavaScript — Programmation web</span>
+        </label>
+      </div>
+
+      <div class="matiere-item">
+        <input type="checkbox" id="m3" value="PHP/MySQL (développement backend)">
+        <label for="m3">
+          <div class="check-box"></div>
+          <span class="matiere-emoji">🗄️</span>
+          <span class="matiere-name">PHP / MySQL — Développement backend</span>
+        </label>
+      </div>
+
+      <div class="matiere-item">
+        <input type="checkbox" id="m4" value="Canva (design graphique)">
+        <label for="m4">
+          <div class="check-box"></div>
+          <span class="matiere-emoji">🎨</span>
+          <span class="matiere-name">Canva — Design graphique</span>
+        </label>
+      </div>
+
+      <div class="matiere-item">
+        <input type="checkbox" id="m5" value="Intelligence Artificielle (outils IA)">
+        <label for="m5">
+          <div class="check-box"></div>
+          <span class="matiere-emoji">🤖</span>
+          <span class="matiere-name">Intelligence Artificielle — Outils IA</span>
+        </label>
+      </div>
+
+      <div class="matiere-item">
+        <input type="checkbox" id="m6" value="Bureautique (Word, Excel, PowerPoint)">
+        <label for="m6">
+          <div class="check-box"></div>
+          <span class="matiere-emoji">📊</span>
+          <span class="matiere-name">Bureautique — Word, Excel, PowerPoint</span>
+        </label>
+      </div>
+
+      <div class="matiere-item">
+        <input type="checkbox" id="m7" value="Réseaux sociaux & Marketing digital">
+        <label for="m7">
+          <div class="check-box"></div>
+          <span class="matiere-emoji">📱</span>
+          <span class="matiere-name">Réseaux sociaux & Marketing digital</span>
+        </label>
+      </div>
+
+      <div class="matiere-item">
+        <input type="checkbox" id="m8" value="Cybersécurité (bases de la sécurité informatique)">
+        <label for="m8">
+          <div class="check-box"></div>
+          <span class="matiere-emoji">🔒</span>
+          <span class="matiere-name">Cybersécurité — Bases de la sécurité</span>
+        </label>
+      </div>
+
+      <div class="matiere-item">
+        <input type="checkbox" id="m9" value="Création et gestion de blog / site WordPress">
+        <label for="m9">
+          <div class="check-box"></div>
+          <span class="matiere-emoji">✍️</span>
+          <span class="matiere-name">Blog / Site WordPress</span>
+        </label>
+      </div>
+
+    </div>
+
+    <button class="submit-btn" onclick="soumettre()" id="submitBtn">
+      <span>📲</span> Envoyer ma réponse sur WhatsApp
+    </button>
+
+    <div class="error-msg" id="errorMsg">⚠️ Merci de renseigner ton prénom et de choisir au moins un domaine.</div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="big-icon">🎉</div>
+      <h3>Merci pour ta réponse !</h3>
+      <p>Tu vas être redirigé vers WhatsApp pour envoyer ta sélection directement à l'organisateur.</p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Organisé par <span>Free-lance Digitale +229</span> · Bénin 🇧🇯
+  </div>
+
+</div>
+
+<script>
+  function soumettre() {
+    const prenom = document.getElementById('prenom').value.trim();
+    const checkboxes = document.querySelectorAll('.matiere-item input[type="checkbox"]:checked');
+    const errorMsg = document.getElementById('errorMsg');
+    const successMsg = document.getElementById('successMsg');
+    const submitBtn = document.getElementById('submitBtn');
+
+    errorMsg.style.display = 'none';
+
+    if (!prenom || checkboxes.length === 0) {
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    const matieres = Array.from(checkboxes).map(cb => '✅ ' + cb.value);
+    const listeText = matieres.join('%0A');
+
+    const message =
+      `🎓 *Sondage Formation – Free-lance Digitale +229*%0A%0A` +
+      `👤 *Nom :* ${encodeURIComponent(prenom)}%0A%0A` +
+      `📚 *Domaines souhaités :*%0A${listeText}%0A%0A` +
+      `📅 Formation dès le lundi 13 avril — Gratuite !`;
+
+    submitBtn.disabled = true;
+    successMsg.style.display = 'block';
+
+    setTimeout(() => {
+      // Numéro WhatsApp de Fréjuste : +229 0145764494
+      window.open(`https://wa.me/2290145764494?text=${message}`, '_blank');
+    }, 1200);
+  }
+</script>
+
+</body>
+</html>
